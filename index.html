@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK 1: Повторение уроков 9–13</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#0f766e,#0d9488);min-height:100vh;padding:20px;color:#1e293b}
+  .app{max-width:1100px;margin:0 auto;background:#f8fafc;border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,.35);overflow:hidden}
+  header{padding:28px 30px;background:linear-gradient(135deg,#115e59,#0d9488);color:#fff;text-align:center}
+  header h1{font-size:26px;margin-bottom:6px}
+  header p{opacity:.9;font-size:14px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;background:#fff;border-bottom:1px solid #e2e8f0;justify-content:center}
+  nav button{border:none;background:#e2e8f0;color:#334155;padding:10px 16px;border-radius:30px;font-weight:700;cursor:pointer;transition:.2s;font-size:14px}
+  nav button.active{background:#0d9488;color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+  main{padding:24px}
+  section{display:none;animation:fade .35s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  h2{color:#115e59;margin-bottom:12px;font-size:22px}
+  h3{color:#334155;margin:18px 0 8px;font-size:17px}
+  .hint{color:#64748b;font-size:14px;margin-bottom:14px;line-height:1.5}
+  .btn{border:none;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn-primary{background:#0d9488;color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,148,136,.4)}
+  .btn-outline{background:#fff;border:2px solid #0d9488;color:#0d9488}
+  .btn-outline:hover{background:#ccfbf1}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  .card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+
+  /* Flashcards */
+  .fc-wrap{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:20px}
+  .fc{perspective:1000px;width:300px;height:200px;cursor:pointer}
+  .fc-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .fc.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:20px;border:3px solid #e2e8f0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+  .fc-front{background:linear-gradient(135deg,#fff,#f0fdfa)}
+  .fc-back{background:linear-gradient(135deg,#ccfbf1,#99f6e4);transform:rotateY(180deg);border-color:#5eead4}
+  .fc-hz{font-size:44px;font-weight:900;color:#115e59}
+  .fc-py{font-size:18px;color:#64748b;font-style:italic;font-weight:700;margin-top:6px}
+  .fc-ru{font-size:24px;font-weight:800;color:#0f766e}
+  .fc-counter{text-align:center;font-weight:700;color:#64748b}
+
+  /* Word list */
+  .search{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;margin-bottom:14px}
+  .lesson-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .lesson-filter button{padding:8px 14px;border:2px solid #e2e8f0;background:#fff;border-radius:20px;cursor:pointer;font-weight:700;font-size:13px}
+  .lesson-filter button.active{background:#0d9488;color:#fff;border-color:#0d9488}
+  .word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-height:540px;overflow:auto;padding-right:6px}
+  .word-card{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+  .word-card .w-hz{font-size:22px;font-weight:900;color:#115e59}
+  .word-card .w-py{font-size:12px;color:#64748b;font-style:italic}
+  .word-card .w-ru{font-size:13px;color:#334155;margin-top:4px}
+  .word-card .w-l{font-size:11px;color:#94a3b8;margin-top:2px}
+
+  /* Matching */
+  .match-board{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .match-col{display:flex;flex-direction:column;gap:8px}
+  .match-item{padding:12px;background:#fff;border:2px solid #e2e8f0;border-radius:12px;text-align:center;cursor:pointer;font-weight:700;font-size:16px;transition:.2s;display:flex;flex-direction:column;align-items:center}
+  .match-item small{color:#64748b;font-weight:400;font-style:italic;font-size:11px}
+  .match-item:hover{border-color:#0d9488;transform:scale(1.02)}
+  .match-item.selected{background:#ccfbf1;border-color:#0d9488}
+  .match-item.matched{opacity:.3;pointer-events:none;background:#e2e8f0}
+  .match-item.error{animation:shake .4s;border-color:#ef4444;background:#fee2e2}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* Memory */
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .mem-card{background:#fff;border:3px solid #5eead4;border-radius:14px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-weight:700;padding:8px;transition:.2s;font-size:15px}
+  .mem-card:hover{border-color:#0d9488}
+  .mem-card.open{background:#ccfbf1;border-color:#0d9488}
+  .mem-card.matched{background:#dcfce7;border-color:#22c55e;opacity:.65;pointer-events:none}
+  .mem-card small{display:block;color:#64748b;font-weight:400;font-style:italic;font-size:11px}
+
+  /* Grammar quiz */
+  .question{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:10px}
+  .q-title{font-weight:800;margin-bottom:8px;font-size:15px}
+  .q-title small{color:#64748b;font-weight:400;font-style:italic;font-size:12px;display:block;margin-top:3px}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{padding:9px 12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;background:#f8fafc;font-size:15px}
+  .opt:hover{border-color:#0d9488;background:#ccfbf1}
+  .opt.correct{border-color:#22c55e;background:#dcfce7;font-weight:800}
+  .opt.wrong{border-color:#ef4444;background:#fee2e2}
+  .feedback{font-weight:800;margin-top:8px}
+
+  /* Sentence builder */
+  .builder-area{background:#fff;border:3px dashed #5eead4;border-radius:12px;min-height:70px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:18px}
+  .word-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .word-chip{padding:8px 14px;background:#0d9488;color:#fff;border-radius:8px;cursor:pointer;font-size:17px;display:flex;flex-direction:column;align-items:center;transition:.2s;min-width:70px;text-align:center}
+  .word-chip small{font-size:11px;opacity:.85;margin-top:2px}
+  .word-chip:hover{transform:translateY(-2px);background:#115e59}
+  .word-chip.used{background:#cbd5e0;cursor:not-allowed;transform:scale(.95)}
+
+  /* Questions */
+  .q-group{background:#fff;border:2px solid #e2e8f0;border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .q-group summary{padding:14px;cursor:pointer;font-weight:800;color:#115e59;font-size:16px;list-style:none}
+  .q-group summary::-webkit-details-marker{display:none}
+  .q-group summary:before{content:"▸ ";display:inline-block;transition:.2s}
+  .q-group[open] summary:before{content:"▾ "}
+  .q-list{padding:0 14px 14px}
+  .q-item{padding:8px 10px;border-bottom:1px dashed #e2e8f0;line-height:1.4}
+  .q-item:last-child{border:none}
+  .q-item .qh{font-weight:700;color:#0f172a}
+  .q-item .qp{color:#64748b;font-style:italic;font-size:13px}
+
+  /* Reading */
+  .reading-text{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:18px;line-height:2;font-size:16px;margin-bottom:12px}
+  .reading-text .py{display:block;font-size:12px;color:#64748b;font-style:italic;margin-top:4px}
+
+  /* Writing */
+  textarea{width:100%;min-height:150px;border:2px solid #e2e8f0;border-radius:12px;padding:12px;font-size:15px;font-family:inherit}
+  textarea:focus{outline:none;border-color:#0d9488}
+  .sample{display:none;background:#fffbeb;border-left:5px solid #f59e0b;padding:14px;border-radius:10px;margin-top:12px;line-height:1.7;font-size:15px}
+
+  @media(max-width:800px){
+    .match-board,.memory-grid{grid-template-columns:1fr 1fr}
+    header h1{font-size:20px}
+    .fc-hz{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>HSK 1: Повторение уроков 9–13</h1>
+    <p>Лексика · Игры · Грамматика · Вопросы 1–7 · Чтение · Письмо</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showTab('words',this)">📚 Слова</button>
+    <button onclick="showTab('matching',this)">🎯 Сопоставление</button>
+    <button onclick="showTab('memory',this)">🧠 Memory</button>
+    <button onclick="showTab('grammar',this)">🧩 Грамматика</button>
+    <button onclick="showTab('builder',this)">🧱 Сборка</button>
+    <button onclick="showTab('questions',this)">🗣 Вопросы</button>
+    <button onclick="showTab('reading',this)">📖 Чтение</button>
+    <button onclick="showTab('writing',this)">✍️ Письмо</button>
+  </nav>
+
+  <main>
+    <!-- СЛОВА -->
+    <section id="words" class="active">
+      <h2>📚 Карточки и полный список слов 9–13</h2>
+      <div class="fc-wrap">
+        <div class="fc" id="flashcard" onclick="flipCard()">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-hz" id="fcHz">前边</div>
+              <div class="fc-py" id="fcPy">qiánbian</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-ru" id="fcRu">перед, спереди</div>
+              <div class="fc-py" id="fcLesson" style="margin-top:10px">Урок 9</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+          <button class="btn btn-primary" onclick="nextCard()">Вперёд →</button>
+          <button class="btn btn-outline" onclick="prevCard()">← Назад</button>
+          <div class="fc-counter" id="fcCounter">1 / 114</div>
+        </div>
+      </div>
+
+      <h3>Поиск по всем словам 9–13</h3>
+      <input class="search" id="wordSearch" placeholder="Поиск: иероглиф, пиньинь или перевод..." oninput="renderWordList()">
+      <div class="lesson-filter" id="lessonFilter">
+        <button class="active" data-lesson="all" onclick="filterLesson('all',this)">Все</button>
+        <button data-lesson="9" onclick="filterLesson(9,this)">Урок 9</button>
+        <button data-lesson="10" onclick="filterLesson(10,this)">Урок 10</button>
+        <button data-lesson="11" onclick="filterLesson(11,this)">Урок 11</button>
+        <button data-lesson="12" onclick="filterLesson(12,this)">Урок 12</button>
+        <button data-lesson="13" onclick="filterLesson(13,this)">Урок 13 (д. 1–2)</button>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <!-- СОПОСТАВЛЕНИЕ -->
+    <section id="matching">
+      <h2>🎯 Сопоставление: слово ↔ перевод</h2>
+      <p class="hint">Нажимайте на китайское слово, затем на его перевод. Соберите 5 пар.</p>
+      <div class="row">
+        <button class="btn btn-primary" onclick="newMatching()">Новая игра</button>
+        <span class="feedback" id="matchFeedback"></span>
+      </div>
+      <div class="match-board">
+        <div class="match-col" id="colZh"></div>
+        <div class="match-col" id="colRu"></div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section id="memory">
+      <h2>🧠 Memory: слово — перевод</h2>
+      <p class="hint">Открывайте по две карточки. Найдите пару «китайское слово — русский перевод».</p>
+      <div class="row">
+        <button class="btn btn-primary" onclick="newMemory()">Новая игра</button>
+        <span class="feedback" id="memoryScore"></span>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </section>
+
+    <!-- ГРАММАТИКА -->
+    <section id="grammar">
+      <h2>🧩 Грамматика 9–13</h2>
+      <p class="hint">存现句, послелоги, порядок слов, числа, 第, деньги, прилагательные без 是, 太…了, 了, 正在, 正反问, 可以, 一下, двойное дополнение, 想/要/会, счётные слова.</p>
+      <div id="grammarBox"></div>
+      <button class="btn btn-primary" onclick="checkGrammar()">Проверить</button>
+      <div class="feedback" id="grammarFeedback"></div>
+    </section>
+
+    <!-- СБОРКА -->
+    <section id="builder">
+      <h2>🧱 Сборка предложений</h2>
+      <p class="hint">Составьте предложение из слов. Следите за порядком: Время → Место → Глагол.</p>
+      <div class="builder-area" id="builderArea"></div>
+      <div class="word-pool" id="builderPool"></div>
+      <div class="row">
+        <button class="btn btn-primary" onclick="checkBuilder()">Проверить</button>
+        <button class="btn btn-outline" onclick="nextBuilder()">Далее →</button>
+      </div>
+      <div class="feedback" id="builderFeedback"></div>
+    </section>
+
+    <!-- ВОПРОСЫ -->
+    <section id="questions">
+      <h2>🗣 Вопросы для ученика (1–7 + 9–13)</h2>
+      <p class="hint">Нажмите на категорию, чтобы раскрыть список. Отвечайте полными фразами.</p>
+      <div id="questionsBox"></div>
+    </section>
+
+    <!-- ЧТЕНИЕ -->
+    <section id="reading">
+      <h2>📖 Чтение</h2>
+      <div id="readingBox"></div>
+      <button class="btn btn-primary" onclick="checkReading()">Проверить чтение</button>
+      <div class="feedback" id="readingFeedback"></div>
+    </section>
+
+    <!-- ПИСЬМО -->
+    <section id="writing">
+      <h2>✍️ Письмо: «Мой день» (9–13)</h2>
+      <p class="hint">Напишите 6–8 предложений. Используйте лексику 9–13: время, места, покупки, погоду, еду.</p>
+      <textarea id="writingArea" placeholder="Например: 今天天气怎么样？..."></textarea>
+      <div class="row">
+        <button class="btn btn-primary" onclick="showSample()">Показать пример</button>
+        <button class="btn btn-outline" onclick="document.getElementById('writingArea').value=''">Очистить</button>
+      </div>
+      <div class="sample" id="sampleBox">
+        今天天气真好。现在是上午十点。我明天上午在学校学习，学校前边有一家电影院，电影院前边是一家超市。我下午想去超市买两斤苹果，苹果三块五一斤。这个杯子怎么样？很好看，也不贵。我买一个吧。昨天下雪了，太冷了！我昨天去医院看病了。弟弟还在睡觉呢。我要一杯茶。
+        <br><span style="color:#64748b">Jīntiān tiānqì zhēn hǎo. Xiànzài shì shàngwǔ shí diǎn. Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí, xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn, diànyǐngyuàn qiánbian shì yì jiā chāoshì. Wǒ xiàwǔ xiǎng qù chāoshì mǎi liǎng jīn píngguǒ, píngguǒ sān kuài wǔ yì jīn. Zhège bēizi zěnmeyàng? Hěn hǎokàn, yě bú guì. Wǒ mǎi yí ge ba. Zuótiān xià xuě le, tài lěng le! Wǒ zuótiān qù yīyuàn kànbìng le. Dìdi hái zài shuìjiào ne. Wǒ yào yì bēi chá.</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================== ДАННЫЕ ================== */
+const words = [
+  /* Урок 9 */
+  {hz:"前边",py:"qiánbian",ru:"перед, спереди",l:9},
+  {hz:"边",py:"biān",ru:"сторона, край",l:9},
+  {hz:"家",py:"jiā",ru:"счётное слово (для заведений)",l:9},
+  {hz:"那个",py:"nàge",ru:"тот, та, то",l:9},
+  {hz:"外边",py:"wàibian",ru:"снаружи",l:9},
+  {hz:"椅子",py:"yǐzi",ru:"стул",l:9},
+  {hz:"书",py:"shū",ru:"книга",l:9},
+  {hz:"学习",py:"xuéxí",ru:"учиться",l:9},
+  {hz:"那",py:"nà",ru:"тот, та, то",l:9},
+  {hz:"本",py:"běn",ru:"счётное слово (для книг)",l:9},
+  {hz:"第",py:"dì",ru:"префикс порядковых",l:9},
+  {hz:"上",py:"shang",ru:"на, сверху",l:9},
+  {hz:"午饭",py:"wǔfàn",ru:"обед",l:9},
+  {hz:"学校",py:"xuéxiào",ru:"школа",l:9},
+  {hz:"书店",py:"shūdiàn",ru:"книжный магазин",l:9},
+  {hz:"前",py:"qián",ru:"перед, спереди",l:9},
+  {hz:"能",py:"néng",ru:"мочь",l:9},
+  {hz:"到",py:"dào",ru:"прибывать",l:9},
+  {hz:"做",py:"zuò",ru:"делать",l:9},
+  {hz:"白天",py:"báitiān",ru:"дневное время",l:9},
+  {hz:"读书",py:"dúshū",ru:"читать",l:9},
+  {hz:"和",py:"hé",ru:"с, и",l:9},
+  {hz:"朋友",py:"péngyou",ru:"друг",l:9},
+  {hz:"唱",py:"chàng",ru:"петь",l:9},
+  {hz:"歌",py:"gē",ru:"песня",l:9},
+  {hz:"好听",py:"hǎotīng",ru:"приятный для слуха",l:9},
+  {hz:"电视",py:"diànshì",ru:"телевизор",l:9},
+  {hz:"狗",py:"gǒu",ru:"собака",l:9},
+  {hz:"玩",py:"wán",ru:"играть",l:9},
+  /* Урок 10 */
+  {hz:"杯子",py:"bēizi",ru:"стакан, чашка",l:10},
+  {hz:"售货员",py:"shòuhuòyuán",ru:"продавец",l:10},
+  {hz:"这边",py:"zhèbiān",ru:"здесь, с этой стороны",l:10},
+  {hz:"钱",py:"qián",ru:"деньги",l:10},
+  {hz:"这些",py:"zhèxiē",ru:"эти",l:10},
+  {hz:"块",py:"kuài",ru:"юань (счётное слово)",l:10},
+  {hz:"那些",py:"nàxiē",ru:"те",l:10},
+  {hz:"这儿",py:"zhèr",ru:"здесь",l:10},
+  {hz:"水果",py:"shuǐguǒ",ru:"фрукты",l:10},
+  {hz:"少",py:"shǎo",ru:"мало",l:10},
+  {hz:"斤",py:"jīn",ru:"цзинь (500 г)",l:10},
+  {hz:"苹果",py:"píngguǒ",ru:"яблоко",l:10},
+  {hz:"便宜",py:"piányi",ru:"дешёвый",l:10},
+  {hz:"商店",py:"shāngdiàn",ru:"магазин",l:10},
+  {hz:"衣服",py:"yīfu",ru:"одежда",l:10},
+  {hz:"件",py:"jiàn",ru:"счётное слово (для одежды)",l:10},
+  {hz:"元",py:"yuán",ru:"юань",l:10},
+  {hz:"怎么样",py:"zěnmeyàng",ru:"как насчёт, как",l:10},
+  {hz:"贵",py:"guì",ru:"дорогой",l:10},
+  {hz:"穿",py:"chuān",ru:"носить, надевать",l:10},
+  {hz:"女",py:"nǚ",ru:"женский",l:10},
+  {hz:"男",py:"nán",ru:"мужской",l:10},
+  {hz:"那儿",py:"nàr",ru:"там",l:10},
+  /* Урок 11 */
+  {hz:"时候",py:"shíhou",ru:"время, момент",l:11},
+  {hz:"饭店",py:"fàndiàn",ru:"ресторан",l:11},
+  {hz:"知道",py:"zhīdào",ru:"знать",l:11},
+  {hz:"正在",py:"zhèngzài",ru:"в процессе",l:11},
+  {hz:"找",py:"zhǎo",ru:"искать",l:11},
+  {hz:"开车",py:"kāichē",ru:"вести машину",l:11},
+  {hz:"车",py:"chē",ru:"машина",l:11},
+  {hz:"读",py:"dú",ru:"учиться (в вузе)",l:11},
+  {hz:"大学",py:"dàxué",ru:"университет",l:11},
+  {hz:"大学生",py:"dàxuéshēng",ru:"студент университета",l:11},
+  {hz:"学",py:"xué",ru:"изучать",l:11},
+  {hz:"医",py:"yī",ru:"медицина",l:11},
+  {hz:"弟弟",py:"dìdi",ru:"младший брат",l:11},
+  {hz:"起床",py:"qǐchuáng",ru:"вставать с кровати",l:11},
+  {hz:"睡觉",py:"shuìjiào",ru:"спать",l:11},
+  {hz:"睡",py:"shuì",ru:"спать",l:11},
+  {hz:"那里",py:"nàlǐ",ru:"там",l:11},
+  {hz:"哪里",py:"nǎlǐ",ru:"где",l:11},
+  {hz:"昨天",py:"zuótiān",ru:"вчера",l:11},
+  {hz:"问",py:"wèn",ru:"спрашивать",l:11},
+  {hz:"对",py:"duì",ru:"к, по отношению к",l:11},
+  {hz:"说",py:"shuō",ru:"говорить",l:11},
+  {hz:"要",py:"yào",ru:"хотеть, просить",l:11},
+  {hz:"小朋友",py:"xiǎopéngyǒu",ru:"дети",l:11},
+  /* Урок 12 */
+  {hz:"天气",py:"tiānqì",ru:"погода",l:12},
+  {hz:"这里",py:"zhèlǐ",ru:"здесь",l:12},
+  {hz:"天",py:"tiān",ru:"небо, день",l:12},
+  {hz:"下雨",py:"xià yǔ",ru:"идёт дождь",l:12},
+  {hz:"了",py:"le",ru:"частица изменения",l:12},
+  {hz:"雨",py:"yǔ",ru:"дождь",l:12},
+  {hz:"有点儿",py:"yǒudiǎnr",ru:"немного",l:12},
+  {hz:"觉得",py:"juéde",ru:"чувствовать, думать",l:12},
+  {hz:"冷",py:"lěng",ru:"холодно",l:12},
+  {hz:"下",py:"xià",ru:"падать (о дожде, снеге)",l:12},
+  {hz:"雪",py:"xuě",ru:"снег",l:12},
+  {hz:"来",py:"lái",ru:"приходить",l:12},
+  {hz:"公司",py:"gōngsī",ru:"компания",l:12},
+  {hz:"生病",py:"shēngbìng",ru:"заболеть",l:12},
+  {hz:"看病",py:"kànbìng",ru:"пойти к врачу",l:12},
+  {hz:"病",py:"bìng",ru:"болеть",l:12},
+  {hz:"一点儿",py:"yìdiǎnr",ru:"немного",l:12},
+  {hz:"药",py:"yào",ru:"лекарство",l:12},
+  {hz:"回",py:"huí",ru:"возвращаться",l:12},
+  {hz:"再",py:"zài",ru:"снова, потом",l:12},
+  {hz:"喝",py:"hē",ru:"пить",l:12},
+  {hz:"热",py:"rè",ru:"горячий",l:12},
+  {hz:"水",py:"shuǐ",ru:"вода",l:12},
+  /* Урок 13 (диалоги 1–2) */
+  {hz:"可以",py:"kěyǐ",ru:"можно, мочь",l:13},
+  {hz:"问题",py:"wèntí",ru:"вопрос",l:13},
+  {hz:"卖",py:"mài",ru:"продавать",l:13},
+  {hz:"打电话",py:"dǎ diànhuà",ru:"звонить по телефону",l:13},
+  {hz:"一下",py:"yíxià",ru:"один раз, попробовать",l:13},
+  {hz:"服务员",py:"fúwùyuán",ru:"официант",l:13},
+  {hz:"女士",py:"nǚshì",ru:"леди, дама",l:13},
+  {hz:"请",py:"qǐng",ru:"пожалуйста",l:13},
+  {hz:"坐",py:"zuò",ru:"сидеть",l:13},
+  {hz:"给",py:"gěi",ru:"давать",l:13},
+  {hz:"杯",py:"bēi",ru:"чашка, стакан",l:13},
+  {hz:"早饭",py:"zǎofàn",ru:"завтрак",l:13},
+  {hz:"这个",py:"zhège",ru:"этот",l:13},
+  {hz:"面包",py:"miànbāo",ru:"хлеб",l:13},
+  {hz:"鸡蛋",py:"jīdàn",ru:"куриное яйцо",l:13}
+];
+
+/* ================== НАВИГАЦИЯ ================== */
+function showTab(id, btn){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  btn.classLis
